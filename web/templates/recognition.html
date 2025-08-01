@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Recognition - AI Voice</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1 onclick="navigateTo('/')">AI Voice</h1>
+                <span class="tagline">Speech Recognition</span>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/synthesis" class="nav-link">Text to Speech</a>
+            </nav>
+        </header>
+
+        <main class="main-content recognition-page">
+            <div class="page-header">
+                <h2 class="page-title">Speech Recognition</h2>
+                <p class="page-description">
+                    Convert your speech to text with AI-powered accuracy. Click the microphone to start recording.
+                </p>
+            </div>
+
+            <div class="recognition-interface">
+                <div class="audio-controls">
+                    <div class="mic-container">
+                        <button id="recordBtn" class="mic-button" aria-label="Start/Stop Recording">
+                            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </button>
+                        <div class="recording-indicator">
+                            <span class="status-text">Click to start recording</span>
+                            <div class="audio-wave">
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="upload-section">
+                        <label for="audioFile" class="upload-button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Upload Audio File
+                        </label>
+                        <input type="file" id="audioFile" accept="audio/*" hidden>
+                        <p class="upload-note">Supports MP3, WAV, M4A formats</p>
+                    </div>
+                </div>
+
+                <div class="results-panel">
+                    <div class="panel-header">
+                        <h3>Transcription Results</h3>
+                        <div class="panel-actions">
+                            <button id="copyBtn" class="action-btn" title="Copy to clipboard">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                            <button id="clearBtn" class="action-btn" title="Clear results">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3,6 5,6 21,6"></polyline>
+                                    <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="results-content">
+                        <div id="transcriptionResult" class="transcription-text">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                                </svg>
+                                <p>Your transcribed text will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-panel">
+                    <h3>Recognition Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="language">Language</label>
+                            <select id="language" class="setting-select">
+                                <option value="en-US">English (US)</option>
+                                <option value="en-GB">English (UK)</option>
+                                <option value="es-ES">Spanish</option>
+                                <option value="fr-FR">French</option>
+                                <option value="de-DE">German</option>
+                                <option value="ru-RU">Russian</option>
+                                <option value="zh-CN">Chinese (Mandarin)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="quality">Quality</label>
+                            <select id="quality" class="setting-select">
+                                <option value="standard">Standard</option>
+                                <option value="high" selected>High Quality</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="realtime">Real-time</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="realtime" checked>
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 AI Voice. Professional Speech Technology Platform.</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/recognition.js"></script>
+</body>
+</html>
